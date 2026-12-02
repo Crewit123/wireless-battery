@@ -6,11 +6,11 @@
 ## Verification
 
 - Microsoft Defender: custom file scan (ScanType 3) after SignatureUpdate — **no threats found** in the final `WirelessBattery-Setup.exe` or portable `WirelessBattery.exe`.
-- **Wireless Battery - Setup:** [VirusTotal report](https://www.virustotal.com/gui/file/3893f524a26222ae53e546f2d285813d07af960481bd65192ea42882dbead01d) — 5/73 (generic labels only, no named Trojan/family label)
-- **Wireless Battery - Portable:** [VirusTotal report](https://www.virustotal.com/gui/file/49e4bfc4f09242eb68eab9eeafee4ace82f033d6f631bfe66fb51fa3c77a9750) — 2/73 (generic labels only)
+- **Wireless Battery - Setup:** [VirusTotal report](https://www.virustotal.com/gui/file/3893f524a26222ae53e546f2d285813d07af960481bd65192ea42882dbead01d) — 5/73
+- **Wireless Battery - Portable:** [VirusTotal report](https://www.virustotal.com/gui/file/49e4bfc4f09242eb68eab9eeafee4ace82f033d6f631bfe66fb51fa3c77a9750) — 2/73
 - **SHA-256 (from `SHA256.txt`):**
   - Setup `WirelessBattery-Setup.exe`: `3893f524a26222ae53e546f2d285813d07af960481bd65192ea42882dbead01d`
   - Portable `WirelessBattery.exe`: `49e4bfc4f09242eb68eab9eeafee4ace82f033d6f631bfe66fb51fa3c77a9750`
 - Exact SHA-256 values are also included in `SHA256.txt` attached to this release.
 
-The installer is not yet code-signed. Microsoft Defender reports the files clean, but SmartScreen may still show an unknown-publisher warning until signing and reputation are established. VirusTotal flags a few engines with generic heuristic labels; no named Trojan or malware-family label is reported for these files.
+The installer is not yet code-signed. Microsoft Defender reports the files clean, but SmartScreen may still show an unknown-publisher warning until signing and reputation are established.
