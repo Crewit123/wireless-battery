@@ -78,7 +78,7 @@ Optional: also scan the portable ZIP.
 4. **Pass / fail before docs or publish** (apply to Setup and Portable separately):
    - **No Trojan / named malware-family labels** (e.g. `Trojan.*`, `Trojan:Win32/*`, `Wacatac`, `TR/*.MalwareX`). Generic labels are accepted by owner decision (2026-12-02): `Malware/Win.Generic.*`, `BehavesLike.*.ObfuscatedPoly*`, bare `Unsafe`/`Malicious`/ML scores. They still count toward the ≤ 5 total.
    - **≤ 5** security vendors flagged (same ballpark as clean historical releases such as v2.1.2 Setup ~5/68 — **not** withdrawn v2.1.3 Setup 8/69).
-   - Microsoft on VT **undetected**; local Defender already clean.
+    - Microsoft Defender result on the VT report: clean. Local Defender scan: clean.
    - Fail → stop. Do not publish, do not retarget README “latest” hashes. Rebuild / packaging / signing first; withdraw any accidental release+tag.
 5. Record for each file:
    - VirusTotal GUI link (`https://www.virustotal.com/gui/file/<sha256>`)
