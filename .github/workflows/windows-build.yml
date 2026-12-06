@@ -83,16 +83,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          $ErrorActionPreference = 'Continue'
           $tag = 'fork-build'
           $files = @(
             '.\rust\target\release\WirelessBattery-portable.zip',
             '.\rust\target\release\WirelessBattery-Setup.exe',
             '.\rust\target\release\SHA256.txt'
           )
-          gh release view $tag 2>$null | Out-Null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --title 'Fork build (Attack Shark G3)' --notes 'Customized fork build: Attack Shark G3 name for model 0x66, upstream auto-update disabled.' --latest
-            if ($LASTEXITCODE -ne 0) { throw 'Release creation failed.' }
-          }
+          # Ilk build'de release yoksa olustur; zaten varsa hatayi yok say.
+          gh release create $tag --title 'Fork build (Attack Shark G3)' --notes 'Customized fork build: Attack Shark G3 name for model 0x66, upstream auto-update disabled.' --latest 2>&1 | Out-Null
           gh release upload $tag @files --clobber
           if ($LASTEXITCODE -ne 0) { throw 'Release upload failed.' }
+          "Release: https://github.com/$env:GITHUB_REPOSITORY/releases/tag/$tag"
