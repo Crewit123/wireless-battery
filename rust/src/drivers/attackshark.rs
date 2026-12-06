@@ -71,6 +71,8 @@ pub fn model_name(pid: u16, model: u8) -> &'static str {
         (_, 0x4E) => "Attack Shark X3 Max",
         (_, 0xE5) => "Attack Shark V3 Pro",
         (_, 0x24) => "Attack Shark V6",
+        // Attack Shark G3 (2.4 GHz receiver, product string "G3 2.4G").
+        (_, 0x66) => "Attack Shark G3",
         (_, TENS_MODEL) => "Attack Shark X6 / R1",
         (_, 0x47) => "IO Nova SE",
         _ => "Attack Shark mouse",

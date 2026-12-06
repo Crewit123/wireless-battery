@@ -33,7 +33,12 @@ fn parse_release(release: &Value) -> Option<Release> {
     Some(Release { version: tag.to_owned(), installer: url(INSTALLER)?, manifest: url(MANIFEST)? })
 }
 
+/// Fork builds: keep upstream's auto-updater from replacing this customized build with an
+/// official installer, so update checks are short-circuited here.
+const UPDATES_ENABLED: bool = false;
+
 pub fn check() -> Result<Option<Release>, String> {
+    if !UPDATES_ENABLED { return Ok(None); }
     let answer = http_get(&format!("https://api.github.com/repos/{REPO}/releases/latest"))?;
     let release = serde_json::from_slice(&answer).map_err(|error| error.to_string())?;
     Ok(parse_release(&release))
